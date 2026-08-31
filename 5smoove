@@ -28,34 +28,8 @@ local THEME = {
     DarkTrack = Color3.fromRGB(45, 12, 16)
 }
 
--- Black/white vertical-line interior effect.
+
 -- Uses ordinary Roblox Frames and keeps each panel at 0.5 transparency.
-local function addVerticalLines(container)
-    if not container or not container:IsA("GuiObject") then return end
-    if container:FindFirstChild("__VerticalLines") then return end
-
-    local holder = Instance.new("Frame")
-    holder.Name = "__VerticalLines"
-    holder.BackgroundTransparency = 1
-    holder.BorderSizePixel = 0
-    holder.Size = UDim2.fromScale(1, 1)
-    holder.Position = UDim2.fromScale(0, 0)
-    holder.ZIndex = math.max(container.ZIndex - 1, 0)
-    holder.ClipsDescendants = true
-    holder.Parent = container
-
-    for x = 0, 100, 8 do
-        local line = Instance.new("Frame")
-        line.Name = "Line"
-        line.BorderSizePixel = 0
-        line.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-        line.BackgroundTransparency = 0.92
-        line.Size = UDim2.new(0, 1, 1, 0)
-        line.Position = UDim2.new(x / 100, 0, 0, 0)
-        line.ZIndex = holder.ZIndex
-        line.Parent = holder
-    end
-end
 
 
 -- Destroy previous UI instances if executed multiple times
@@ -96,7 +70,7 @@ MobileToggle.Name = "MobileToggle"
 MobileToggle.Size = UDim2.new(0, 46, 0, 46)
 MobileToggle.Position = UDim2.new(0, 14, 0.5, -23)
 MobileToggle.BackgroundColor3 = THEME.CardBg
-MobileToggle.BackgroundTransparency = 0.5
+MobileToggle.BackgroundTransparency = 0
 MobileToggle.BorderSizePixel = 0
 MobileToggle.Text = "5S"
 MobileToggle.TextColor3 = THEME.AccentGreen
@@ -173,7 +147,7 @@ SidebarBorder.Parent = Sidebar
 local BrandTitle = Instance.new("TextLabel")
 BrandTitle.Name = "BrandTitle"
 BrandTitle.Size = UDim2.new(1, 0, 0, 40)
-BrandTitle.BackgroundTransparency = 0.5
+BrandTitle.BackgroundTransparency = 0
 BrandTitle.Text = "5SmooveHub"
 BrandTitle.TextColor3 = THEME.AccentGreen
 BrandTitle.Font = Enum.Font.GothamBold
@@ -185,7 +159,7 @@ local NavContainer = Instance.new("Frame")
 NavContainer.Name = "NavContainer"
 NavContainer.Size = UDim2.new(1, 0, 1, -100)
 NavContainer.Position = UDim2.new(0, 0, 0, 40)
-NavContainer.BackgroundTransparency = 0.5
+NavContainer.BackgroundTransparency = 0
 NavContainer.Parent = Sidebar
 
 local UIListLayout = Instance.new("UIListLayout")
@@ -205,7 +179,7 @@ local function createNavButton(name, iconId, isActive, order)
     local Button = Instance.new("TextButton")
     Button.Name = name .. "_Button"
     Button.Size = UDim2.new(1, 0, 0, 36)
-    Button.BackgroundTransparency = 0.5
+    Button.BackgroundTransparency = 0
     Button.Text = ""
     Button.LayoutOrder = order
     Button.Parent = NavContainer
@@ -227,7 +201,7 @@ local function createNavButton(name, iconId, isActive, order)
     Label.Name = "Label"
     Label.Size = UDim2.new(1, -30, 1, 0)
     Label.Position = UDim2.new(0, 30, 0, 0)
-    Label.BackgroundTransparency = 0.5
+    Label.BackgroundTransparency = 0
     Label.Text = name
     Label.TextColor3 = isActive and THEME.TextPrimary or THEME.TextSecondary
     Label.Font = Enum.Font.GothamMedium
@@ -239,7 +213,7 @@ local function createNavButton(name, iconId, isActive, order)
     Icon.Name = "Icon"
     Icon.Size = UDim2.new(0, 18, 0, 18)
     Icon.Position = UDim2.new(0, 4, 0.5, -9)
-    Icon.BackgroundTransparency = 0.5
+    Icon.BackgroundTransparency = 0
     Icon.Image = iconId
     Icon.ImageColor3 = isActive and THEME.AccentGreen or THEME.TextSecondary
     Icon.Parent = Button
@@ -275,7 +249,7 @@ AvatarCorner.Parent = ProfileAvatar
 local ProfileName = Instance.new("TextLabel")
 ProfileName.Size = UDim2.new(1, -45, 0, 14)
 ProfileName.Position = UDim2.new(0, 42, 0, 8)
-ProfileName.BackgroundTransparency = 0.5
+ProfileName.BackgroundTransparency = 0
 ProfileName.Text = LocalPlayer and LocalPlayer.DisplayName or "Cartmovin"
 ProfileName.TextColor3 = THEME.TextPrimary
 ProfileName.Font = Enum.Font.GothamBold
@@ -286,7 +260,7 @@ ProfileName.Parent = ProfileCard
 local ProfileTag = Instance.new("TextLabel")
 ProfileTag.Size = UDim2.new(1, -45, 0, 14)
 ProfileTag.Position = UDim2.new(0, 42, 0, 22)
-ProfileTag.BackgroundTransparency = 0.5
+ProfileTag.BackgroundTransparency = 0
 ProfileTag.Text = LocalPlayer and ("@" .. LocalPlayer.Name) or "@Cartmovin"
 ProfileTag.TextColor3 = THEME.TextSecondary
 ProfileTag.Font = Enum.Font.Gotham
@@ -299,14 +273,14 @@ local Content = Instance.new("Frame")
 Content.Name = "Content"
 Content.Size = UDim2.new(1, -150, 1, 0)
 Content.Position = UDim2.new(0, 150, 0, 0)
-Content.BackgroundTransparency = 0.5
+Content.BackgroundTransparency = 0
 Content.Parent = MainFrame
 
 -- Status Badge
 local StatusLabel = Instance.new("TextLabel")
 StatusLabel.Size = UDim2.new(0, 60, 0, 20)
 StatusLabel.Position = UDim2.new(1, -70, 0, 10)
-StatusLabel.BackgroundTransparency = 0.5
+StatusLabel.BackgroundTransparency = 0
 StatusLabel.Text = "● READY"
 StatusLabel.TextColor3 = THEME.AccentGreen
 StatusLabel.Font = Enum.Font.GothamBold
@@ -318,7 +292,7 @@ StatusLabel.Parent = Content
 local HeaderTitle = Instance.new("TextLabel")
 HeaderTitle.Size = UDim2.new(1, -40, 0, 20)
 HeaderTitle.Position = UDim2.new(0, 20, 0, 20)
-HeaderTitle.BackgroundTransparency = 0.5
+HeaderTitle.BackgroundTransparency = 0
 HeaderTitle.Text = "Combat"
 HeaderTitle.TextColor3 = THEME.TextPrimary
 HeaderTitle.Font = Enum.Font.GothamBold
@@ -329,7 +303,7 @@ HeaderTitle.Parent = Content
 local HeaderSub = Instance.new("TextLabel")
 HeaderSub.Size = UDim2.new(1, -40, 0, 14)
 HeaderSub.Position = UDim2.new(0, 20, 0, 40)
-HeaderSub.BackgroundTransparency = 0.5
+HeaderSub.BackgroundTransparency = 0
 HeaderSub.Text = "primary controls"
 HeaderSub.TextColor3 = THEME.TextSecondary
 HeaderSub.Font = Enum.Font.Gotham
@@ -352,7 +326,7 @@ local TabContainer = Instance.new("Frame")
 TabContainer.Name = "TabContainer"
 TabContainer.Size = UDim2.new(1, 0, 1, -65)
 TabContainer.Position = UDim2.new(0, 0, 0, 65)
-TabContainer.BackgroundTransparency = 0.5
+TabContainer.BackgroundTransparency = 0
 TabContainer.Parent = Content
 
 local tabFrames = {}
@@ -361,7 +335,7 @@ local function createTab(tabName)
     local ScrollView = Instance.new("ScrollingFrame")
     ScrollView.Name = tabName .. "Tab"
     ScrollView.Size = UDim2.new(1, 0, 1, 0)
-    ScrollView.BackgroundTransparency = 0.5
+    ScrollView.BackgroundTransparency = 0
     ScrollView.BorderSizePixel = 0
     ScrollView.ScrollBarThickness = 3
     ScrollView.ScrollBarImageColor3 = THEME.AccentGreen
@@ -429,7 +403,7 @@ local function createSectionHeader(tabName, title, order)
     local parent = tabFrames[tabName]
     local Header = Instance.new("TextLabel")
     Header.Size = UDim2.new(1, 0, 0, 14)
-    Header.BackgroundTransparency = 0.5
+    Header.BackgroundTransparency = 0
     Header.Text = "■ ■  " .. title
     Header.TextColor3 = THEME.AccentGreen
     Header.Font = Enum.Font.GothamBold
@@ -444,7 +418,7 @@ local function createToggle(tabName, title, isEnabled, isPremium, order, callbac
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 32)
-    Item.BackgroundTransparency = 0.5
+    Item.BackgroundTransparency = 0
     Item.LayoutOrder = order
     Item.Parent = parent
 
@@ -452,7 +426,7 @@ local function createToggle(tabName, title, isEnabled, isPremium, order, callbac
 
     local MainText = Instance.new("TextLabel")
     MainText.Size = UDim2.new(0.6, 0, 1, 0)
-    MainText.BackgroundTransparency = 0.5
+    MainText.BackgroundTransparency = 0
     MainText.Text = title
     MainText.TextColor3 = isLocked and THEME.TextSecondary or THEME.TextPrimary
     MainText.Font = Enum.Font.GothamMedium
@@ -474,7 +448,7 @@ local function createToggle(tabName, title, isEnabled, isPremium, order, callbac
 
         local BadgeText = Instance.new("TextLabel")
         BadgeText.Size = UDim2.new(1, 0, 1, 0)
-        BadgeText.BackgroundTransparency = 0.5
+        BadgeText.BackgroundTransparency = 0
         BadgeText.Text = "PREMIUM ONLY"
         BadgeText.TextColor3 = THEME.AccentRed
         BadgeText.Font = Enum.Font.GothamBold
@@ -521,7 +495,7 @@ local function createSlider(tabName, title, minVal, maxVal, defaultVal, isPremiu
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 38)
-    Item.BackgroundTransparency = 0.5
+    Item.BackgroundTransparency = 0
     Item.LayoutOrder = order
     Item.Parent = parent
 
@@ -529,7 +503,7 @@ local function createSlider(tabName, title, minVal, maxVal, defaultVal, isPremiu
 
     local MainText = Instance.new("TextLabel")
     MainText.Size = UDim2.new(0.5, 0, 0, 16)
-    MainText.BackgroundTransparency = 0.5
+    MainText.BackgroundTransparency = 0
     MainText.Text = title
     MainText.TextColor3 = isLocked and THEME.TextSecondary or THEME.TextPrimary
     MainText.Font = Enum.Font.GothamMedium
@@ -540,7 +514,7 @@ local function createSlider(tabName, title, minVal, maxVal, defaultVal, isPremiu
     local ValueText = Instance.new("TextLabel")
     ValueText.Size = UDim2.new(0.5, 0, 0, 16)
     ValueText.Position = UDim2.new(0.5, 0, 0, 0)
-    ValueText.BackgroundTransparency = 0.5
+    ValueText.BackgroundTransparency = 0
     ValueText.Text = tostring(defaultVal)
     ValueText.TextColor3 = THEME.TextSecondary
     ValueText.Font = Enum.Font.Gotham
@@ -563,7 +537,7 @@ local function createSlider(tabName, title, minVal, maxVal, defaultVal, isPremiu
 
         local BadgeText = Instance.new("TextLabel")
         BadgeText.Size = UDim2.new(1, 0, 1, 0)
-        BadgeText.BackgroundTransparency = 0.5
+        BadgeText.BackgroundTransparency = 0
         BadgeText.Text = "PREMIUM ONLY"
         BadgeText.TextColor3 = THEME.AccentRed
         BadgeText.Font = Enum.Font.GothamBold
@@ -635,13 +609,13 @@ local function createColorPalette(tabName, title, colors, order, callback)
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 36)
-    Item.BackgroundTransparency = 0.5
+    Item.BackgroundTransparency = 0
     Item.LayoutOrder = order
     Item.Parent = parent
 
     local MainText = Instance.new("TextLabel")
     MainText.Size = UDim2.new(0.4, 0, 1, 0)
-    MainText.BackgroundTransparency = 0.5
+    MainText.BackgroundTransparency = 0
     MainText.Text = title
     MainText.TextColor3 = THEME.TextPrimary
     MainText.Font = Enum.Font.GothamMedium
@@ -652,7 +626,7 @@ local function createColorPalette(tabName, title, colors, order, callback)
     local PaletteContainer = Instance.new("Frame")
     PaletteContainer.Size = UDim2.new(0.6, 0, 1, 0)
     PaletteContainer.Position = UDim2.new(0.4, 0, 0, 0)
-    PaletteContainer.BackgroundTransparency = 0.5
+    PaletteContainer.BackgroundTransparency = 0
     PaletteContainer.Parent = Item
 
     local PaletteLayout = Instance.new("UIListLayout")
@@ -684,7 +658,7 @@ local function createActionButton(tabName, title, buttonColor, order, callback)
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 34)
-    Item.BackgroundTransparency = 0.5
+    Item.BackgroundTransparency = 0
     Item.LayoutOrder = order
     Item.Parent = parent
 
@@ -711,13 +685,13 @@ local function createKeybind(tabName, title, defaultKey, order, callback)
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 32)
-    Item.BackgroundTransparency = 0.5
+    Item.BackgroundTransparency = 0
     Item.LayoutOrder = order
     Item.Parent = parent
 
     local MainText = Instance.new("TextLabel")
     MainText.Size = UDim2.new(0.6, 0, 1, 0)
-    MainText.BackgroundTransparency = 0.5
+    MainText.BackgroundTransparency = 0
     MainText.Text = title
     MainText.TextColor3 = THEME.TextPrimary
     MainText.Font = Enum.Font.GothamMedium
@@ -1270,7 +1244,7 @@ local ConfigTab = tabFrames["CONFIGS"]
 
 local ConfigHeader = Instance.new("TextLabel")
 ConfigHeader.Size = UDim2.new(1, 0, 0, 16)
-ConfigHeader.BackgroundTransparency = 0.5
+ConfigHeader.BackgroundTransparency = 0
 ConfigHeader.Text = "■ ■  CONFIG MANAGER"
 ConfigHeader.TextColor3 = THEME.AccentGreen
 ConfigHeader.Font = Enum.Font.GothamBold
@@ -1293,7 +1267,7 @@ ConfigCardCorner.Parent = ConfigCard
 local ConfigTitle = Instance.new("TextLabel")
 ConfigTitle.Size = UDim2.new(1, -24, 0, 16)
 ConfigTitle.Position = UDim2.new(0, 12, 0, 10)
-ConfigTitle.BackgroundTransparency = 0.5
+ConfigTitle.BackgroundTransparency = 0
 ConfigTitle.Text = "CONFIG"
 ConfigTitle.TextColor3 = THEME.TextPrimary
 ConfigTitle.Font = Enum.Font.GothamBold
@@ -1304,7 +1278,7 @@ ConfigTitle.Parent = ConfigCard
 local ConfigSub = Instance.new("TextLabel")
 ConfigSub.Size = UDim2.new(1, -24, 0, 12)
 ConfigSub.Position = UDim2.new(0, 12, 0, 28)
-ConfigSub.BackgroundTransparency = 0.5
+ConfigSub.BackgroundTransparency = 0
 ConfigSub.Text = "save your current settings to a profile"
 ConfigSub.TextColor3 = THEME.TextSecondary
 ConfigSub.Font = Enum.Font.Gotham
@@ -1353,7 +1327,7 @@ SaveCorner.Parent = SaveConfigBtn
 local ConfigStatus = Instance.new("TextLabel")
 ConfigStatus.Size = UDim2.new(1, -24, 0, 12)
 ConfigStatus.Position = UDim2.new(0, 12, 1, -17)
-ConfigStatus.BackgroundTransparency = 0.5
+ConfigStatus.BackgroundTransparency = 0
 ConfigStatus.Text = "READY"
 ConfigStatus.TextColor3 = THEME.TextSecondary
 ConfigStatus.Font = Enum.Font.Gotham
@@ -1363,7 +1337,7 @@ ConfigStatus.Parent = ConfigCard
 
 local ConfigListHeader = Instance.new("TextLabel")
 ConfigListHeader.Size = UDim2.new(1, -70, 0, 16)
-ConfigListHeader.BackgroundTransparency = 0.5
+ConfigListHeader.BackgroundTransparency = 0
 ConfigListHeader.Text = "SAVED CONFIGS"
 ConfigListHeader.TextColor3 = THEME.TextPrimary
 ConfigListHeader.Font = Enum.Font.GothamBold
@@ -1389,7 +1363,7 @@ RefreshConfigsCorner.Parent = RefreshConfigsBtn
 
 local ConfigList = Instance.new("Frame")
 ConfigList.Size = UDim2.new(1, 0, 0, 150)
-ConfigList.BackgroundTransparency = 0.5
+ConfigList.BackgroundTransparency = 0
 ConfigList.LayoutOrder = 4
 ConfigList.Parent = ConfigTab
 
@@ -1439,7 +1413,7 @@ local function createConfigCard(name)
     local Name = Instance.new("TextLabel")
     Name.Size = UDim2.new(0.55, 0, 1, 0)
     Name.Position = UDim2.new(0, 12, 0, 0)
-    Name.BackgroundTransparency = 0.5
+    Name.BackgroundTransparency = 0
     Name.Text = name
     Name.TextColor3 = THEME.TextPrimary
     Name.Font = Enum.Font.GothamBold
@@ -1729,7 +1703,7 @@ createSectionHeader("UTILITY", "LOCATION", 7)
 
 local LocationRow = Instance.new("Frame")
 LocationRow.Size = UDim2.new(1, 0, 0, 34)
-LocationRow.BackgroundTransparency = 0.5
+LocationRow.BackgroundTransparency = 0
 LocationRow.LayoutOrder = 8
 LocationRow.Parent = tabFrames["UTILITY"]
 
@@ -1867,7 +1841,7 @@ StatsCorner.Parent = StatsCard
 local GlobalTitle = Instance.new("TextLabel")
 GlobalTitle.Size = UDim2.new(0.35, 0, 0, 12)
 GlobalTitle.Position = UDim2.new(0, 15, 0, 12)
-GlobalTitle.BackgroundTransparency = 0.5
+GlobalTitle.BackgroundTransparency = 0
 GlobalTitle.Text = "GLOBAL ACTIVE"
 GlobalTitle.TextColor3 = THEME.TextSecondary
 GlobalTitle.Font = Enum.Font.GothamBold
@@ -1878,7 +1852,7 @@ GlobalTitle.Parent = StatsCard
 local GlobalValue = Instance.new("TextLabel")
 GlobalValue.Size = UDim2.new(0.35, 0, 0, 24)
 GlobalValue.Position = UDim2.new(0, 15, 0, 26)
-GlobalValue.BackgroundTransparency = 0.5
+GlobalValue.BackgroundTransparency = 0
 GlobalValue.Text = "..."
 GlobalValue.TextColor3 = THEME.TextPrimary
 GlobalValue.Font = Enum.Font.GothamBold
@@ -1889,7 +1863,7 @@ GlobalValue.Parent = StatsCard
 local LiveIndicator = Instance.new("TextLabel")
 LiveIndicator.Size = UDim2.new(0.35, 0, 0, 12)
 LiveIndicator.Position = UDim2.new(0, 15, 0, 52)
-LiveIndicator.BackgroundTransparency = 0.5
+LiveIndicator.BackgroundTransparency = 0
 LiveIndicator.Text = "● LIVE"
 LiveIndicator.TextColor3 = THEME.AccentGreen
 LiveIndicator.Font = Enum.Font.GothamBold
@@ -1901,7 +1875,7 @@ LiveIndicator.Parent = StatsCard
 local ServerTitle = Instance.new("TextLabel")
 ServerTitle.Size = UDim2.new(0.35, 0, 0, 12)
 ServerTitle.Position = UDim2.new(0, 140, 0, 12)
-ServerTitle.BackgroundTransparency = 0.5
+ServerTitle.BackgroundTransparency = 0
 ServerTitle.Text = "THIS SERVER"
 ServerTitle.TextColor3 = THEME.TextSecondary
 ServerTitle.Font = Enum.Font.GothamBold
@@ -1912,7 +1886,7 @@ ServerTitle.Parent = StatsCard
 local ServerValue = Instance.new("TextLabel")
 ServerValue.Size = UDim2.new(0.35, 0, 0, 24)
 ServerValue.Position = UDim2.new(0, 140, 0, 26)
-ServerValue.BackgroundTransparency = 0.5
+ServerValue.BackgroundTransparency = 0
 ServerValue.Text = "..."
 ServerValue.TextColor3 = Color3.fromRGB(255, 255, 255) -- Purple accent color matching screenshot
 ServerValue.Font = Enum.Font.GothamBold
@@ -1950,7 +1924,7 @@ ListCorner.Parent = UserListFrame
 
 local ListScrollView = Instance.new("ScrollingFrame")
 ListScrollView.Size = UDim2.new(1, 0, 1, 0)
-ListScrollView.BackgroundTransparency = 0.5
+ListScrollView.BackgroundTransparency = 0
 ListScrollView.BorderSizePixel = 0
 ListScrollView.ScrollBarThickness = 3
 ListScrollView.ScrollBarImageColor3 = THEME.AccentGreen
@@ -2005,7 +1979,7 @@ local function createUserEntry(player, planType)
     local NameLabel = Instance.new("TextLabel")
     NameLabel.Size = UDim2.new(0.5, 0, 0, 14)
     NameLabel.Position = UDim2.new(0, 58, 0, 7)
-    NameLabel.BackgroundTransparency = 0.5
+    NameLabel.BackgroundTransparency = 0
     NameLabel.Text = player.DisplayName
     NameLabel.TextColor3 = THEME.TextPrimary
     NameLabel.Font = Enum.Font.GothamBold
@@ -2016,7 +1990,7 @@ local function createUserEntry(player, planType)
     local TagLabel = Instance.new("TextLabel")
     TagLabel.Size = UDim2.new(0.5, 0, 0, 12)
     TagLabel.Position = UDim2.new(0, 58, 0, 21)
-    TagLabel.BackgroundTransparency = 0.5
+    TagLabel.BackgroundTransparency = 0
     TagLabel.Text = "@" .. player.Name
     TagLabel.TextColor3 = THEME.TextSecondary
     TagLabel.Font = Enum.Font.Gotham
@@ -2037,7 +2011,7 @@ local function createUserEntry(player, planType)
 
     local BadgeText = Instance.new("TextLabel")
     BadgeText.Size = UDim2.new(1, 0, 1, 0)
-    BadgeText.BackgroundTransparency = 0.5
+    BadgeText.BackgroundTransparency = 0
     BadgeText.Text = planType
     BadgeText.TextColor3 = (planType == "PREMIUM" or planType == "OWNER") and THEME.AccentRed or THEME.TextSecondary
     BadgeText.Font = Enum.Font.GothamBold
@@ -2125,10 +2099,9 @@ end)
 -- Apply the requested interior treatment after the GUI has been built.
 task.defer(function()
     for _, guiObject in ipairs(game:GetService("Players").LocalPlayer.PlayerGui:GetDescendants()) do
-        if guiObject:IsA("Frame") and guiObject.Name ~= "__VerticalLines" then
+        if guiObject:IsA("Frame") and guiObject.Name ~= "" then
             pcall(function()
-                guiObject.BackgroundTransparency = 0.5
-                addVerticalLines(guiObject)
+                guiObject.BackgroundTransparency = 0
             end)
         end
     end
