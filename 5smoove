@@ -17,7 +17,7 @@ end
 
 -- Theme Colors (Joker Theme: Green, White, Crimson Red, Black)
 local THEME = {
-    Background = Color3.fromRGB(0, 0, 0),
+    Background = Color3.fromRGB(10, 7, 8),
     SidebarBg = Color3.fromRGB(18, 8, 10),
     CardBg = Color3.fromRGB(28, 10, 13),
     AccentGreen = Color3.fromRGB(210, 20, 35),
@@ -27,10 +27,6 @@ local THEME = {
     BorderGreen = Color3.fromRGB(130, 10, 20),
     DarkTrack = Color3.fromRGB(45, 12, 16)
 }
-
-
--- Uses ordinary Roblox Frames and keeps each panel at 0.5 transparency.
-
 
 -- Destroy previous UI instances if executed multiple times
 if LocalPlayer and LocalPlayer:WaitForChild("PlayerGui"):FindFirstChild("5SmooveHubGUI") then
@@ -70,7 +66,7 @@ MobileToggle.Name = "MobileToggle"
 MobileToggle.Size = UDim2.new(0, 46, 0, 46)
 MobileToggle.Position = UDim2.new(0, 14, 0.5, -23)
 MobileToggle.BackgroundColor3 = THEME.CardBg
-MobileToggle.BackgroundTransparency = 0
+MobileToggle.BackgroundTransparency = 0.05
 MobileToggle.BorderSizePixel = 0
 MobileToggle.Text = "5S"
 MobileToggle.TextColor3 = THEME.AccentGreen
@@ -147,7 +143,7 @@ SidebarBorder.Parent = Sidebar
 local BrandTitle = Instance.new("TextLabel")
 BrandTitle.Name = "BrandTitle"
 BrandTitle.Size = UDim2.new(1, 0, 0, 40)
-BrandTitle.BackgroundTransparency = 0
+BrandTitle.BackgroundTransparency = 1
 BrandTitle.Text = "5SmooveHub"
 BrandTitle.TextColor3 = THEME.AccentGreen
 BrandTitle.Font = Enum.Font.GothamBold
@@ -159,7 +155,7 @@ local NavContainer = Instance.new("Frame")
 NavContainer.Name = "NavContainer"
 NavContainer.Size = UDim2.new(1, 0, 1, -100)
 NavContainer.Position = UDim2.new(0, 0, 0, 40)
-NavContainer.BackgroundTransparency = 0
+NavContainer.BackgroundTransparency = 1
 NavContainer.Parent = Sidebar
 
 local UIListLayout = Instance.new("UIListLayout")
@@ -179,7 +175,7 @@ local function createNavButton(name, iconId, isActive, order)
     local Button = Instance.new("TextButton")
     Button.Name = name .. "_Button"
     Button.Size = UDim2.new(1, 0, 0, 36)
-    Button.BackgroundTransparency = 0
+    Button.BackgroundTransparency = 1
     Button.Text = ""
     Button.LayoutOrder = order
     Button.Parent = NavContainer
@@ -201,7 +197,7 @@ local function createNavButton(name, iconId, isActive, order)
     Label.Name = "Label"
     Label.Size = UDim2.new(1, -30, 1, 0)
     Label.Position = UDim2.new(0, 30, 0, 0)
-    Label.BackgroundTransparency = 0
+    Label.BackgroundTransparency = 1
     Label.Text = name
     Label.TextColor3 = isActive and THEME.TextPrimary or THEME.TextSecondary
     Label.Font = Enum.Font.GothamMedium
@@ -213,14 +209,13 @@ local function createNavButton(name, iconId, isActive, order)
     Icon.Name = "Icon"
     Icon.Size = UDim2.new(0, 18, 0, 18)
     Icon.Position = UDim2.new(0, 4, 0.5, -9)
-    Icon.BackgroundTransparency = 0
+    Icon.BackgroundTransparency = 1
     Icon.Image = iconId
     Icon.ImageColor3 = isActive and THEME.AccentGreen or THEME.TextSecondary
     Icon.Parent = Button
 
     navButtons[name] = Button
-
-return Button
+    return Button
 end
 
 -- Profile Card (Bottom Left)
@@ -238,7 +233,7 @@ ProfileCorner.Parent = ProfileCard
 local ProfileAvatar = Instance.new("ImageLabel")
 ProfileAvatar.Size = UDim2.new(0, 28, 0, 28)
 ProfileAvatar.Position = UDim2.new(0, 8, 0.5, -14)
-ProfileAvatar.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ProfileAvatar.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
 ProfileAvatar.Image = LocalPlayer and Players:GetUserThumbnailAsync(LocalPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size420x420) or ""
 ProfileAvatar.Parent = ProfileCard
 
@@ -249,7 +244,7 @@ AvatarCorner.Parent = ProfileAvatar
 local ProfileName = Instance.new("TextLabel")
 ProfileName.Size = UDim2.new(1, -45, 0, 14)
 ProfileName.Position = UDim2.new(0, 42, 0, 8)
-ProfileName.BackgroundTransparency = 0
+ProfileName.BackgroundTransparency = 1
 ProfileName.Text = LocalPlayer and LocalPlayer.DisplayName or "Cartmovin"
 ProfileName.TextColor3 = THEME.TextPrimary
 ProfileName.Font = Enum.Font.GothamBold
@@ -260,7 +255,7 @@ ProfileName.Parent = ProfileCard
 local ProfileTag = Instance.new("TextLabel")
 ProfileTag.Size = UDim2.new(1, -45, 0, 14)
 ProfileTag.Position = UDim2.new(0, 42, 0, 22)
-ProfileTag.BackgroundTransparency = 0
+ProfileTag.BackgroundTransparency = 1
 ProfileTag.Text = LocalPlayer and ("@" .. LocalPlayer.Name) or "@Cartmovin"
 ProfileTag.TextColor3 = THEME.TextSecondary
 ProfileTag.Font = Enum.Font.Gotham
@@ -273,14 +268,14 @@ local Content = Instance.new("Frame")
 Content.Name = "Content"
 Content.Size = UDim2.new(1, -150, 1, 0)
 Content.Position = UDim2.new(0, 150, 0, 0)
-Content.BackgroundTransparency = 0
+Content.BackgroundTransparency = 1
 Content.Parent = MainFrame
 
 -- Status Badge
 local StatusLabel = Instance.new("TextLabel")
 StatusLabel.Size = UDim2.new(0, 60, 0, 20)
 StatusLabel.Position = UDim2.new(1, -70, 0, 10)
-StatusLabel.BackgroundTransparency = 0
+StatusLabel.BackgroundTransparency = 1
 StatusLabel.Text = "● READY"
 StatusLabel.TextColor3 = THEME.AccentGreen
 StatusLabel.Font = Enum.Font.GothamBold
@@ -292,7 +287,7 @@ StatusLabel.Parent = Content
 local HeaderTitle = Instance.new("TextLabel")
 HeaderTitle.Size = UDim2.new(1, -40, 0, 20)
 HeaderTitle.Position = UDim2.new(0, 20, 0, 20)
-HeaderTitle.BackgroundTransparency = 0
+HeaderTitle.BackgroundTransparency = 1
 HeaderTitle.Text = "Combat"
 HeaderTitle.TextColor3 = THEME.TextPrimary
 HeaderTitle.Font = Enum.Font.GothamBold
@@ -303,7 +298,7 @@ HeaderTitle.Parent = Content
 local HeaderSub = Instance.new("TextLabel")
 HeaderSub.Size = UDim2.new(1, -40, 0, 14)
 HeaderSub.Position = UDim2.new(0, 20, 0, 40)
-HeaderSub.BackgroundTransparency = 0
+HeaderSub.BackgroundTransparency = 1
 HeaderSub.Text = "primary controls"
 HeaderSub.TextColor3 = THEME.TextSecondary
 HeaderSub.Font = Enum.Font.Gotham
@@ -317,7 +312,7 @@ local tabSubtitles = {
     ["SMOOVE"] = "live community presence",
     ["UTILITY"] = "utility controls",
     ["CONFIGS"] = "configuration profiles",
-    ["WORLD"] = "environment controls",
+    ["FARM"] = "automation options",
     ["SETTINGS"] = "ui settings"
 }
 
@@ -326,7 +321,7 @@ local TabContainer = Instance.new("Frame")
 TabContainer.Name = "TabContainer"
 TabContainer.Size = UDim2.new(1, 0, 1, -65)
 TabContainer.Position = UDim2.new(0, 0, 0, 65)
-TabContainer.BackgroundTransparency = 0
+TabContainer.BackgroundTransparency = 1
 TabContainer.Parent = Content
 
 local tabFrames = {}
@@ -335,7 +330,7 @@ local function createTab(tabName)
     local ScrollView = Instance.new("ScrollingFrame")
     ScrollView.Name = tabName .. "Tab"
     ScrollView.Size = UDim2.new(1, 0, 1, 0)
-    ScrollView.BackgroundTransparency = 0
+    ScrollView.BackgroundTransparency = 1
     ScrollView.BorderSizePixel = 0
     ScrollView.ScrollBarThickness = 3
     ScrollView.ScrollBarImageColor3 = THEME.AccentGreen
@@ -384,7 +379,7 @@ local tabs = {
     {"SMOOVE", "rbxassetid://6031075931"},
     {"UTILITY", "rbxassetid://6031075931"},
     {"CONFIGS", "rbxassetid://6031260812"},
-    {"WORLD", "rbxassetid://6034503378"},
+    {"FARM", "rbxassetid://6034503378"},
     {"SETTINGS", "rbxassetid://6031280882"}
 }
 
@@ -403,7 +398,7 @@ local function createSectionHeader(tabName, title, order)
     local parent = tabFrames[tabName]
     local Header = Instance.new("TextLabel")
     Header.Size = UDim2.new(1, 0, 0, 14)
-    Header.BackgroundTransparency = 0
+    Header.BackgroundTransparency = 1
     Header.Text = "■ ■  " .. title
     Header.TextColor3 = THEME.AccentGreen
     Header.Font = Enum.Font.GothamBold
@@ -418,7 +413,7 @@ local function createToggle(tabName, title, isEnabled, isPremium, order, callbac
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 32)
-    Item.BackgroundTransparency = 0
+    Item.BackgroundTransparency = 1
     Item.LayoutOrder = order
     Item.Parent = parent
 
@@ -426,7 +421,7 @@ local function createToggle(tabName, title, isEnabled, isPremium, order, callbac
 
     local MainText = Instance.new("TextLabel")
     MainText.Size = UDim2.new(0.6, 0, 1, 0)
-    MainText.BackgroundTransparency = 0
+    MainText.BackgroundTransparency = 1
     MainText.Text = title
     MainText.TextColor3 = isLocked and THEME.TextSecondary or THEME.TextPrimary
     MainText.Font = Enum.Font.GothamMedium
@@ -448,7 +443,7 @@ local function createToggle(tabName, title, isEnabled, isPremium, order, callbac
 
         local BadgeText = Instance.new("TextLabel")
         BadgeText.Size = UDim2.new(1, 0, 1, 0)
-        BadgeText.BackgroundTransparency = 0
+        BadgeText.BackgroundTransparency = 1
         BadgeText.Text = "PREMIUM ONLY"
         BadgeText.TextColor3 = THEME.AccentRed
         BadgeText.Font = Enum.Font.GothamBold
@@ -495,7 +490,7 @@ local function createSlider(tabName, title, minVal, maxVal, defaultVal, isPremiu
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 38)
-    Item.BackgroundTransparency = 0
+    Item.BackgroundTransparency = 1
     Item.LayoutOrder = order
     Item.Parent = parent
 
@@ -503,7 +498,7 @@ local function createSlider(tabName, title, minVal, maxVal, defaultVal, isPremiu
 
     local MainText = Instance.new("TextLabel")
     MainText.Size = UDim2.new(0.5, 0, 0, 16)
-    MainText.BackgroundTransparency = 0
+    MainText.BackgroundTransparency = 1
     MainText.Text = title
     MainText.TextColor3 = isLocked and THEME.TextSecondary or THEME.TextPrimary
     MainText.Font = Enum.Font.GothamMedium
@@ -514,7 +509,7 @@ local function createSlider(tabName, title, minVal, maxVal, defaultVal, isPremiu
     local ValueText = Instance.new("TextLabel")
     ValueText.Size = UDim2.new(0.5, 0, 0, 16)
     ValueText.Position = UDim2.new(0.5, 0, 0, 0)
-    ValueText.BackgroundTransparency = 0
+    ValueText.BackgroundTransparency = 1
     ValueText.Text = tostring(defaultVal)
     ValueText.TextColor3 = THEME.TextSecondary
     ValueText.Font = Enum.Font.Gotham
@@ -537,7 +532,7 @@ local function createSlider(tabName, title, minVal, maxVal, defaultVal, isPremiu
 
         local BadgeText = Instance.new("TextLabel")
         BadgeText.Size = UDim2.new(1, 0, 1, 0)
-        BadgeText.BackgroundTransparency = 0
+        BadgeText.BackgroundTransparency = 1
         BadgeText.Text = "PREMIUM ONLY"
         BadgeText.TextColor3 = THEME.AccentRed
         BadgeText.Font = Enum.Font.GothamBold
@@ -609,13 +604,13 @@ local function createColorPalette(tabName, title, colors, order, callback)
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 36)
-    Item.BackgroundTransparency = 0
+    Item.BackgroundTransparency = 1
     Item.LayoutOrder = order
     Item.Parent = parent
 
     local MainText = Instance.new("TextLabel")
     MainText.Size = UDim2.new(0.4, 0, 1, 0)
-    MainText.BackgroundTransparency = 0
+    MainText.BackgroundTransparency = 1
     MainText.Text = title
     MainText.TextColor3 = THEME.TextPrimary
     MainText.Font = Enum.Font.GothamMedium
@@ -626,7 +621,7 @@ local function createColorPalette(tabName, title, colors, order, callback)
     local PaletteContainer = Instance.new("Frame")
     PaletteContainer.Size = UDim2.new(0.6, 0, 1, 0)
     PaletteContainer.Position = UDim2.new(0.4, 0, 0, 0)
-    PaletteContainer.BackgroundTransparency = 0
+    PaletteContainer.BackgroundTransparency = 1
     PaletteContainer.Parent = Item
 
     local PaletteLayout = Instance.new("UIListLayout")
@@ -658,7 +653,7 @@ local function createActionButton(tabName, title, buttonColor, order, callback)
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 34)
-    Item.BackgroundTransparency = 0
+    Item.BackgroundTransparency = 1
     Item.LayoutOrder = order
     Item.Parent = parent
 
@@ -685,13 +680,13 @@ local function createKeybind(tabName, title, defaultKey, order, callback)
     local parent = tabFrames[tabName]
     local Item = Instance.new("Frame")
     Item.Size = UDim2.new(1, 0, 0, 32)
-    Item.BackgroundTransparency = 0
+    Item.BackgroundTransparency = 1
     Item.LayoutOrder = order
     Item.Parent = parent
 
     local MainText = Instance.new("TextLabel")
     MainText.Size = UDim2.new(0.6, 0, 1, 0)
-    MainText.BackgroundTransparency = 0
+    MainText.BackgroundTransparency = 1
     MainText.Text = title
     MainText.TextColor3 = THEME.TextPrimary
     MainText.Font = Enum.Font.GothamMedium
@@ -740,10 +735,291 @@ end
 ---------------------------------------------------------
 
 local RunService = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
 local TeleportService = game:GetService("TeleportService")
 local Camera = workspace.CurrentCamera
-local Lighting = game:GetService("Lighting")
+
+local FeatureState = {
+    PanicMode = false,
+    UIToggleKey = Enum.KeyCode.M,
+    SavedSpawnCFrame = nil,
+    AntiWeaveStun = false,
+    ShowHitbox = true,
+    WeaveGlide = false,
+    NoAttackDelay = false,
+    LegitHitThroughStun = false,
+    WeaveHotkey = nil,
+    AutoStomp = false,
+
+    HitMultiplier = 1,
+    ExtraPunches = 0,
+    StompMultiplier = 1,
+    StompExtraHits = 0,
+
+    KillAura = false,
+    KARange = 15,
+    KASpeed = 5,
+    KALowestHealth = false,
+    KAPredictiveAim = false,
+
+    HitboxSize = 1,
+    PunchSpeed = false,
+    PunchSpeedValue = 1.7,
+    DownHitSpeed = 1,
+    WeaveGlideStrength = 2.2,
+
+    StretchedRes = false,
+    ResolutionScale = 0.8,
+    CustomSens = false,
+    Sensitivity = 1.0,
+
+    HitboxColor = Color3.fromRGB(255, 60, 60)
+}
+
+local hitboxFolder = Instance.new("Folder")
+hitboxFolder.Name = "5SmooveHub_HitboxVisualizer"
+hitboxFolder.Parent = workspace
+
+local targetBoxes = {}
+
+local function getCharacter(player)
+    return player and player.Character
+end
+
+local function getRoot(player)
+    local character = getCharacter(player)
+    return character and character:FindFirstChild("HumanoidRootPart")
+end
+
+local function getHumanoid(player)
+    local character = getCharacter(player)
+    return character and character:FindFirstChildOfClass("Humanoid")
+end
+
+local function isAlive(player)
+    local humanoid = getHumanoid(player)
+    return humanoid and humanoid.Health > 0 and getRoot(player) ~= nil
+end
+
+local function clearTargetBox(player)
+    local data = targetBoxes[player]
+    if data then
+        if data.part then data.part:Destroy() end
+        if data.highlight then data.highlight:Destroy() end
+        targetBoxes[player] = nil
+    end
+end
+
+local function makeHitboxVisual(player)
+    local root = getRoot(player)
+    local character = getCharacter(player)
+    if not root or not character then return nil end
+
+    local part = Instance.new("Part")
+    part.Name = "HitboxVolume_" .. player.UserId
+    part.Anchored = true
+    part.CanCollide = false
+    part.CanTouch = false
+    part.CanQuery = false
+    part.CastShadow = false
+    part.Material = Enum.Material.ForceField
+    part.Transparency = 0.82
+    part.Color = FeatureState.HitboxColor
+    part.Parent = hitboxFolder
+
+    local highlight = Instance.new("Highlight")
+    highlight.Name = "HitboxOutline_" .. player.UserId
+    highlight.Adornee = character
+    highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+    highlight.FillTransparency = 1
+    highlight.OutlineTransparency = 0.05
+    highlight.OutlineColor = FeatureState.HitboxColor
+    highlight.Parent = hitboxFolder
+
+    return {
+        part = part,
+        highlight = highlight
+    }
+end
+
+local function updateTargetBox(player)
+    if player == LocalPlayer or not FeatureState.ShowHitbox or not isAlive(player) then
+        clearTargetBox(player)
+        return
+    end
+
+    local root = getRoot(player)
+    local character = getCharacter(player)
+    if not root or not character then
+        clearTargetBox(player)
+        return
+    end
+
+    local data = targetBoxes[player]
+    if not data or not data.part or not data.part.Parent then
+        clearTargetBox(player)
+        data = makeHitboxVisual(player)
+        if not data then return end
+        targetBoxes[player] = data
+    end
+
+    local ok, bodySize = pcall(function()
+        return character:GetExtentsSize()
+    end)
+    if not ok then
+        bodySize = Vector3.new(2, 5, 2)
+    end
+
+    -- Horizontal expansion is stronger than vertical expansion so the
+    -- visual is useful for judging melee reach without becoming enormous.
+    local scale = math.clamp(FeatureState.HitboxSize, 1, 10)
+    local horizontal = 1 + ((scale - 1) * 0.38)
+    local vertical = 1 + ((scale - 1) * 0.22)
+
+    local size = Vector3.new(
+        math.clamp(bodySize.X * horizontal, 2.5, 18),
+        math.clamp(bodySize.Y * vertical, 4, 16),
+        math.clamp(bodySize.Z * horizontal, 2.5, 18)
+    )
+
+    data.part.Size = size
+    data.part.CFrame = root.CFrame * CFrame.new(0, bodySize.Y * 0.05, 0)
+    data.part.Color = FeatureState.HitboxColor
+
+    data.highlight.Adornee = character
+    data.highlight.OutlineColor = FeatureState.HitboxColor
+end
+
+local function refreshTargetBoxes()
+    for _, player in ipairs(Players:GetPlayers()) do
+        updateTargetBox(player)
+    end
+end
+
+local function setCameraSensitivity()
+    -- Roblox does not expose a public writable Camera sensitivity property.
+    -- Keep the selected value in FeatureState rather than pretending it changed.
+end
+
+local function getAnimationMultiplier()
+    local multiplier = FeatureState.PunchSpeed and FeatureState.PunchSpeedValue or 1
+    return math.clamp(multiplier, 0.05, 20)
+end
+
+local function applyAnimationSpeed(track)
+    if not track then return end
+    pcall(function()
+        track:AdjustSpeed(getAnimationMultiplier())
+    end)
+end
+
+local animationConnection
+local function connectCharacterRuntime(character)
+    if animationConnection then
+        animationConnection:Disconnect()
+        animationConnection = nil
+    end
+
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+
+    animationConnection = humanoid.AnimationPlayed:Connect(function(track)
+        task.defer(function()
+            applyAnimationSpeed(track)
+        end)
+    end)
+
+    for _, track in ipairs(humanoid:GetPlayingAnimationTracks()) do
+        applyAnimationSpeed(track)
+    end
+end
+
+local function isAttackAnimation(track)
+    if not track then
+        return false
+    end
+
+    local name = string.lower(track.Name or "")
+    local animation = track.Animation
+    local id = animation and string.lower(animation.AnimationId or "") or ""
+
+    -- Only classify likely combat/attack tracks. Movement/idle tracks
+    -- intentionally never match these patterns.
+    local attackWords = {
+        "punch", "attack", "hit", "jab", "swing", "kick",
+        "combo", "m1", "melee", "strike", "stomp", "slam"
+    }
+
+    for _, word in ipairs(attackWords) do
+        if string.find(name, word, 1, true) or string.find(id, word, 1, true) then
+            return true
+        end
+    end
+
+    return false
+end
+
+local function getAnimationMultiplier()
+    -- NoAttackDelay intentionally does NOT modify animation speed.
+    -- Server-side attack cooldowns cannot be removed by changing animation playback.
+    local multiplier = FeatureState.PunchSpeed and FeatureState.PunchSpeedValue or 1
+    return math.clamp(multiplier, 0.05, 20)
+end
+
+local function applyAnimationSpeed(track)
+    if not isAttackAnimation(track) then
+        return
+    end
+
+    pcall(function()
+        track:AdjustSpeed(getAnimationMultiplier())
+    end)
+end
+
+local animationConnection
+local function connectCharacterRuntime(character)
+    if animationConnection then
+        animationConnection:Disconnect()
+        animationConnection = nil
+    end
+
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    if not humanoid then
+        return
+    end
+
+    animationConnection = humanoid.AnimationPlayed:Connect(function(track)
+        task.defer(function()
+            applyAnimationSpeed(track)
+        end)
+    end)
+
+    for _, track in ipairs(humanoid:GetPlayingAnimationTracks()) do
+        applyAnimationSpeed(track)
+    end
+end
+
+local function updateAnimationSpeeds()
+    local humanoid = LocalPlayer and getHumanoid(LocalPlayer)
+    if not humanoid then
+        return
+    end
+
+    for _, track in ipairs(humanoid:GetPlayingAnimationTracks()) do
+        applyAnimationSpeed(track)
+    end
+end
+
+if LocalPlayer then
+    LocalPlayer.CharacterAdded:Connect(function(character)
+        task.wait(0.2)
+        connectCharacterRuntime(character)
+    end)
+
+    if LocalPlayer.Character then
+        connectCharacterRuntime(LocalPlayer.Character)
+    end
+end
+
 
 ---------------------------------------------------------
 -- AUTO STOMP / MOBILE BUTTON ADAPTER
@@ -922,7 +1198,6 @@ local function getLowestHealthTarget()
 end
 
 local currentTarget = nil
-local worldUpdateClock = 0
 
 local function updateKillAuraTarget()
     if not FeatureState.KillAura then
@@ -983,164 +1258,15 @@ Players.PlayerRemoving:Connect(function(player)
     clearTargetBox(player)
 end)
 
-
-local originalFOV = nil
-local function updateCameraVisuals()
-    local camera = workspace.CurrentCamera
-    if not camera then return end
-    if originalFOV == nil then originalFOV = camera.FieldOfView end
-    if FeatureState.StretchedRes then
-        -- Roblox LocalScripts cannot change the physical monitor aspect ratio.
-        -- A mild FOV compensation gives a consistent stretched-look approximation.
-        local scale = math.clamp(tonumber(FeatureState.ResolutionScale) or 0.8, 0.1, 1)
-        camera.FieldOfView = math.clamp(originalFOV + ((1 - scale) * 18), 1, 120)
-    else
-        camera.FieldOfView = originalFOV
-    end
-end
-
 RunService.Heartbeat:Connect(function()
-    setCameraSensitivity()
-    updateCameraVisuals()
     updateAutoStomp()
     refreshTargetBoxes()
     updateAnimationSpeeds()
     updateKillAuraTarget()
     updateGlide()
     refreshStatus()
-    worldUpdateClock += 1
-    if worldUpdateClock >= 10 then
-        worldUpdateClock = 0
-        if WorldState.enabled then updateWorldVisuals() end
-    end
 end)
 
-
-
----------------------------------------------------------
--- WORLD VISUALS
--- Client-side visual effects only. Safe no-op when a
--- particular object/effect is unavailable.
----------------------------------------------------------
-local WorldState = {
-    Enabled = false,
-    UpgradeScale = 5,
-    Saturation = 0,
-    Contrast = 0,
-    Brightness = 0,
-    NoTrees = false,
-    NoGrass = false,
-    SkyPreset = "Midnight",
-}
-
-local worldOriginals = {}
-local worldEffects = {}
-local worldLastScan = 0
-
-local function getWorldScale()
-    return math.clamp(tonumber(WorldState.UpgradeScale) or 5, 1, 10) / 5
-end
-
-local function ensureWorldEffects()
-    local lighting = game:GetService("Lighting")
-
-    local cc = worldEffects.ColorCorrection
-    if not cc or not cc.Parent then
-        cc = lighting:FindFirstChild("5SmooveWorldColorCorrection")
-        if not cc then
-            cc = Instance.new("ColorCorrectionEffect")
-            cc.Name = "5SmooveWorldColorCorrection"
-            cc.Parent = lighting
-        end
-        worldEffects.ColorCorrection = cc
-    end
-
-    local bloom = worldEffects.Bloom
-    if not bloom or not bloom.Parent then
-        bloom = lighting:FindFirstChild("5SmooveWorldBloom")
-        if not bloom then
-            bloom = Instance.new("BloomEffect")
-            bloom.Name = "5SmooveWorldBloom"
-            bloom.Parent = lighting
-        end
-        worldEffects.Bloom = bloom
-    end
-
-    return cc, bloom
-end
-
-local function applyWorldVisuals()
-    local lighting = game:GetService("Lighting")
-
-    if not WorldState.Enabled then
-        local cc = worldEffects.ColorCorrection
-        if cc then cc.Enabled = false end
-        local bloom = worldEffects.Bloom
-        if bloom then bloom.Enabled = false end
-
-        for obj, original in pairs(worldOriginals) do
-            if obj and obj.Parent then
-                pcall(function()
-                    obj.LocalTransparencyModifier = original
-                end)
-            end
-        end
-        return
-    end
-
-    local cc, bloom = ensureWorldEffects()
-    local s = getWorldScale()
-
-    cc.Enabled = true
-    cc.Saturation = math.clamp((tonumber(WorldState.Saturation) or 0) * s, -1, 1)
-    cc.Contrast = math.clamp((tonumber(WorldState.Contrast) or 0) * s, -1, 1)
-    cc.Brightness = math.clamp((tonumber(WorldState.Brightness) or 0) * s, -1, 1)
-
-    bloom.Enabled = true
-    bloom.Intensity = math.clamp(0.05 * s, 0, 1)
-    bloom.Size = 12
-    bloom.Threshold = 1
-
-    local sky = lighting:FindFirstChildOfClass("Sky")
-    if sky then
-        local preset = tostring(WorldState.SkyPreset)
-        local tint = Color3.fromRGB(255, 255, 255)
-        if preset == "Midnight" then
-            tint = Color3.fromRGB(255, 255, 255)
-        elseif preset == "Purple" then
-            tint = Color3.fromRGB(255, 255, 255)
-        elseif preset == "Blue" then
-            tint = Color3.fromRGB(255, 255, 255)
-        elseif preset == "Warm" then
-            tint = Color3.fromRGB(255, 255, 255)
-        end
-        pcall(function() sky.SkyboxTintColor = tint end)
-    end
-
-    local now = os.clock()
-    if now - worldLastScan < 0.5 then return end
-    worldLastScan = now
-
-    for _, obj in ipairs(workspace:GetDescendants()) do
-        local name = string.lower(obj.Name or "")
-        local isTree = WorldState.NoTrees and (
-            string.find(name, "tree", 1, true) or
-            string.find(name, "bush", 1, true) or
-            string.find(name, "plant", 1, true)
-        )
-        local isGrass = WorldState.NoGrass and (
-            string.find(name, "grass", 1, true) or
-            string.find(name, "foliage", 1, true)
-        )
-
-        if (isTree or isGrass) and obj:IsA("BasePart") then
-            if worldOriginals[obj] == nil then
-                worldOriginals[obj] = obj.LocalTransparencyModifier
-            end
-            obj.LocalTransparencyModifier = 1
-        end
-    end
-end
 
 ---------------------------------------------------------
 -- POPULATING CONFIGS TAB
@@ -1244,7 +1370,7 @@ local ConfigTab = tabFrames["CONFIGS"]
 
 local ConfigHeader = Instance.new("TextLabel")
 ConfigHeader.Size = UDim2.new(1, 0, 0, 16)
-ConfigHeader.BackgroundTransparency = 0
+ConfigHeader.BackgroundTransparency = 1
 ConfigHeader.Text = "■ ■  CONFIG MANAGER"
 ConfigHeader.TextColor3 = THEME.AccentGreen
 ConfigHeader.Font = Enum.Font.GothamBold
@@ -1267,7 +1393,7 @@ ConfigCardCorner.Parent = ConfigCard
 local ConfigTitle = Instance.new("TextLabel")
 ConfigTitle.Size = UDim2.new(1, -24, 0, 16)
 ConfigTitle.Position = UDim2.new(0, 12, 0, 10)
-ConfigTitle.BackgroundTransparency = 0
+ConfigTitle.BackgroundTransparency = 1
 ConfigTitle.Text = "CONFIG"
 ConfigTitle.TextColor3 = THEME.TextPrimary
 ConfigTitle.Font = Enum.Font.GothamBold
@@ -1278,7 +1404,7 @@ ConfigTitle.Parent = ConfigCard
 local ConfigSub = Instance.new("TextLabel")
 ConfigSub.Size = UDim2.new(1, -24, 0, 12)
 ConfigSub.Position = UDim2.new(0, 12, 0, 28)
-ConfigSub.BackgroundTransparency = 0
+ConfigSub.BackgroundTransparency = 1
 ConfigSub.Text = "save your current settings to a profile"
 ConfigSub.TextColor3 = THEME.TextSecondary
 ConfigSub.Font = Enum.Font.Gotham
@@ -1312,7 +1438,7 @@ ConfigBoxPad.Parent = ConfigBox
 local SaveConfigBtn = Instance.new("TextButton")
 SaveConfigBtn.Size = UDim2.new(0, 90, 0, 30)
 SaveConfigBtn.Position = UDim2.new(1, -102, 0, 54)
-SaveConfigBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+SaveConfigBtn.BackgroundColor3 = Color3.fromRGB(105, 0, 210)
 SaveConfigBtn.BorderSizePixel = 0
 SaveConfigBtn.Text = "SAVE"
 SaveConfigBtn.TextColor3 = THEME.TextPrimary
@@ -1327,7 +1453,7 @@ SaveCorner.Parent = SaveConfigBtn
 local ConfigStatus = Instance.new("TextLabel")
 ConfigStatus.Size = UDim2.new(1, -24, 0, 12)
 ConfigStatus.Position = UDim2.new(0, 12, 1, -17)
-ConfigStatus.BackgroundTransparency = 0
+ConfigStatus.BackgroundTransparency = 1
 ConfigStatus.Text = "READY"
 ConfigStatus.TextColor3 = THEME.TextSecondary
 ConfigStatus.Font = Enum.Font.Gotham
@@ -1337,7 +1463,7 @@ ConfigStatus.Parent = ConfigCard
 
 local ConfigListHeader = Instance.new("TextLabel")
 ConfigListHeader.Size = UDim2.new(1, -70, 0, 16)
-ConfigListHeader.BackgroundTransparency = 0
+ConfigListHeader.BackgroundTransparency = 1
 ConfigListHeader.Text = "SAVED CONFIGS"
 ConfigListHeader.TextColor3 = THEME.TextPrimary
 ConfigListHeader.Font = Enum.Font.GothamBold
@@ -1363,7 +1489,7 @@ RefreshConfigsCorner.Parent = RefreshConfigsBtn
 
 local ConfigList = Instance.new("Frame")
 ConfigList.Size = UDim2.new(1, 0, 0, 150)
-ConfigList.BackgroundTransparency = 0
+ConfigList.BackgroundTransparency = 1
 ConfigList.LayoutOrder = 4
 ConfigList.Parent = ConfigTab
 
@@ -1413,7 +1539,7 @@ local function createConfigCard(name)
     local Name = Instance.new("TextLabel")
     Name.Size = UDim2.new(0.55, 0, 1, 0)
     Name.Position = UDim2.new(0, 12, 0, 0)
-    Name.BackgroundTransparency = 0
+    Name.BackgroundTransparency = 1
     Name.Text = name
     Name.TextColor3 = THEME.TextPrimary
     Name.Font = Enum.Font.GothamBold
@@ -1593,76 +1719,15 @@ createSlider("STATS", "Sensitivity", 0.1, 10, 1.0, false, 13, function(val) Feat
 
 createSectionHeader("STATS", "VISUALS", 14)
 local defaultPalette = {
-    Color3.fromRGB(0, 0, 0),
-    Color3.fromRGB(255, 255, 255),
+    Color3.fromRGB(255, 60, 60),
+    Color3.fromRGB(60, 255, 60),
     Color3.fromRGB(60, 150, 255),
+    Color3.fromRGB(255, 230, 60),
+    Color3.fromRGB(180, 60, 255),
     Color3.fromRGB(255, 255, 255),
-    Color3.fromRGB(0, 0, 0),
-    Color3.fromRGB(255, 255, 255),
-    Color3.fromRGB(0, 0, 0)
+    Color3.fromRGB(20, 20, 20)
 }
 createColorPalette("STATS", "Hitbox Color", defaultPalette, 15, function(color) FeatureState.HitboxColor = color refreshTargetBoxes() end)
-
----------------------------------------------------------
--- POPULATING WORLD TAB
----------------------------------------------------------
-
-createSectionHeader("WORLD", "ENVIRONMENT", 1)
-createToggle("WORLD", "World Visuals", false, false, 2, function(state)
-    WorldState.enabled = state
-    if state then updateWorldVisuals() else resetWorldVisuals() end
-end)
-createSlider("WORLD", "Upgrade Scale", 1, 10, 5, true, 3, function(val)
-    WorldState.upgradeScale = val
-    if WorldState.enabled then updateWorldVisuals() end
-end)
-
-createSectionHeader("WORLD", "COLOR", 4)
-createSlider("WORLD", "Saturation", -1, 1, 0, false, 5, function(val)
-    WorldState.saturation = val
-    if WorldState.enabled then updateWorldVisuals() end
-end)
-createSlider("WORLD", "Contrast", -1, 1, 0, false, 6, function(val)
-    WorldState.contrast = val
-    if WorldState.enabled then updateWorldVisuals() end
-end)
-createSlider("WORLD", "Brightness", -1, 1, 0, false, 7, function(val)
-    WorldState.brightness = val
-    if WorldState.enabled then updateWorldVisuals() end
-end)
-
-createSectionHeader("WORLD", "CLEANUP", 8)
-createToggle("WORLD", "No Trees", false, false, 9, function(state)
-    WorldState.hideTrees = state
-    if WorldState.enabled then updateWorldVisuals() end
-end)
-createToggle("WORLD", "No Grass", false, false, 10, function(state)
-    WorldState.hideGrass = state
-    if WorldState.enabled then updateWorldVisuals() end
-end)
-
-createSectionHeader("WORLD", "TINT", 11)
-local worldPalette = {
-    Color3.fromRGB(120, 160, 255),
-    Color3.fromRGB(150, 110, 255),
-    Color3.fromRGB(120, 255, 210),
-    Color3.fromRGB(255, 210, 150),
-    Color3.fromRGB(255, 120, 180),
-    Color3.fromRGB(210, 230, 255),
-    Color3.fromRGB(255, 255, 255)
-}
-createColorPalette("WORLD", "World Tint", worldPalette, 12, function(color)
-    WorldState.skyTint = color
-    if WorldState.enabled then updateWorldVisuals() end
-end)
-
-
----------------------------------------------------------
-createSectionHeader("WORLD", "VISUALS", 1)
-createToggle("WORLD", "World Visuals", false, false, 2, function(state)
-    WorldState.Enabled = state
-    applyWorldVisuals()
-end)
 
 ---------------------------------------------------------
 -- POPULATING UTILITY TAB
@@ -1703,7 +1768,7 @@ createSectionHeader("UTILITY", "LOCATION", 7)
 
 local LocationRow = Instance.new("Frame")
 LocationRow.Size = UDim2.new(1, 0, 0, 34)
-LocationRow.BackgroundTransparency = 0
+LocationRow.BackgroundTransparency = 1
 LocationRow.LayoutOrder = 8
 LocationRow.Parent = tabFrames["UTILITY"]
 
@@ -1733,7 +1798,7 @@ LocationPad.Parent = LocationBox
 local TeleportBtn = Instance.new("TextButton")
 TeleportBtn.Size = UDim2.new(0.22, -4, 0, 28)
 TeleportBtn.Position = UDim2.new(0.55, 4, 0.5, -14)
-TeleportBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+TeleportBtn.BackgroundColor3 = Color3.fromRGB(105, 0, 210)
 TeleportBtn.BorderSizePixel = 0
 TeleportBtn.Text = "TELEPORT"
 TeleportBtn.TextColor3 = THEME.TextPrimary
@@ -1841,7 +1906,7 @@ StatsCorner.Parent = StatsCard
 local GlobalTitle = Instance.new("TextLabel")
 GlobalTitle.Size = UDim2.new(0.35, 0, 0, 12)
 GlobalTitle.Position = UDim2.new(0, 15, 0, 12)
-GlobalTitle.BackgroundTransparency = 0
+GlobalTitle.BackgroundTransparency = 1
 GlobalTitle.Text = "GLOBAL ACTIVE"
 GlobalTitle.TextColor3 = THEME.TextSecondary
 GlobalTitle.Font = Enum.Font.GothamBold
@@ -1852,7 +1917,7 @@ GlobalTitle.Parent = StatsCard
 local GlobalValue = Instance.new("TextLabel")
 GlobalValue.Size = UDim2.new(0.35, 0, 0, 24)
 GlobalValue.Position = UDim2.new(0, 15, 0, 26)
-GlobalValue.BackgroundTransparency = 0
+GlobalValue.BackgroundTransparency = 1
 GlobalValue.Text = "..."
 GlobalValue.TextColor3 = THEME.TextPrimary
 GlobalValue.Font = Enum.Font.GothamBold
@@ -1863,7 +1928,7 @@ GlobalValue.Parent = StatsCard
 local LiveIndicator = Instance.new("TextLabel")
 LiveIndicator.Size = UDim2.new(0.35, 0, 0, 12)
 LiveIndicator.Position = UDim2.new(0, 15, 0, 52)
-LiveIndicator.BackgroundTransparency = 0
+LiveIndicator.BackgroundTransparency = 1
 LiveIndicator.Text = "● LIVE"
 LiveIndicator.TextColor3 = THEME.AccentGreen
 LiveIndicator.Font = Enum.Font.GothamBold
@@ -1875,7 +1940,7 @@ LiveIndicator.Parent = StatsCard
 local ServerTitle = Instance.new("TextLabel")
 ServerTitle.Size = UDim2.new(0.35, 0, 0, 12)
 ServerTitle.Position = UDim2.new(0, 140, 0, 12)
-ServerTitle.BackgroundTransparency = 0
+ServerTitle.BackgroundTransparency = 1
 ServerTitle.Text = "THIS SERVER"
 ServerTitle.TextColor3 = THEME.TextSecondary
 ServerTitle.Font = Enum.Font.GothamBold
@@ -1886,9 +1951,9 @@ ServerTitle.Parent = StatsCard
 local ServerValue = Instance.new("TextLabel")
 ServerValue.Size = UDim2.new(0.35, 0, 0, 24)
 ServerValue.Position = UDim2.new(0, 140, 0, 26)
-ServerValue.BackgroundTransparency = 0
+ServerValue.BackgroundTransparency = 1
 ServerValue.Text = "..."
-ServerValue.TextColor3 = Color3.fromRGB(255, 255, 255) -- Purple accent color matching screenshot
+ServerValue.TextColor3 = Color3.fromRGB(180, 80, 255) -- Purple accent color matching screenshot
 ServerValue.Font = Enum.Font.GothamBold
 ServerValue.TextSize = 22
 ServerValue.TextXAlignment = Enum.TextXAlignment.Left
@@ -1898,9 +1963,9 @@ ServerValue.Parent = StatsCard
 local RefreshBtn = Instance.new("TextButton")
 RefreshBtn.Size = UDim2.new(0, 80, 0, 28)
 RefreshBtn.Position = UDim2.new(1, -95, 0.5, -14)
-RefreshBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+RefreshBtn.BackgroundColor3 = Color3.fromRGB(30, 26, 38)
 RefreshBtn.Text = "REFRESH"
-RefreshBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+RefreshBtn.TextColor3 = Color3.fromRGB(180, 80, 255)
 RefreshBtn.Font = Enum.Font.GothamBold
 RefreshBtn.TextSize = 9
 RefreshBtn.Parent = StatsCard
@@ -1924,7 +1989,7 @@ ListCorner.Parent = UserListFrame
 
 local ListScrollView = Instance.new("ScrollingFrame")
 ListScrollView.Size = UDim2.new(1, 0, 1, 0)
-ListScrollView.BackgroundTransparency = 0
+ListScrollView.BackgroundTransparency = 1
 ListScrollView.BorderSizePixel = 0
 ListScrollView.ScrollBarThickness = 3
 ListScrollView.ScrollBarImageColor3 = THEME.AccentGreen
@@ -1946,7 +2011,7 @@ ListPadding.Parent = ListScrollView
 local function createUserEntry(player, planType)
     local Entry = Instance.new("Frame")
     Entry.Size = UDim2.new(1, 0, 0, 42)
-    Entry.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    Entry.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
     Entry.BorderSizePixel = 0
     Entry.Parent = ListScrollView
 
@@ -1968,7 +2033,7 @@ local function createUserEntry(player, planType)
     local Avatar = Instance.new("ImageLabel")
     Avatar.Size = UDim2.new(0, 26, 0, 26)
     Avatar.Position = UDim2.new(0, 24, 0.5, -13)
-    Avatar.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    Avatar.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
     Avatar.Image = Players:GetUserThumbnailAsync(player.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size420x420)
     Avatar.Parent = Entry
 
@@ -1979,7 +2044,7 @@ local function createUserEntry(player, planType)
     local NameLabel = Instance.new("TextLabel")
     NameLabel.Size = UDim2.new(0.5, 0, 0, 14)
     NameLabel.Position = UDim2.new(0, 58, 0, 7)
-    NameLabel.BackgroundTransparency = 0
+    NameLabel.BackgroundTransparency = 1
     NameLabel.Text = player.DisplayName
     NameLabel.TextColor3 = THEME.TextPrimary
     NameLabel.Font = Enum.Font.GothamBold
@@ -1990,7 +2055,7 @@ local function createUserEntry(player, planType)
     local TagLabel = Instance.new("TextLabel")
     TagLabel.Size = UDim2.new(0.5, 0, 0, 12)
     TagLabel.Position = UDim2.new(0, 58, 0, 21)
-    TagLabel.BackgroundTransparency = 0
+    TagLabel.BackgroundTransparency = 1
     TagLabel.Text = "@" .. player.Name
     TagLabel.TextColor3 = THEME.TextSecondary
     TagLabel.Font = Enum.Font.Gotham
@@ -2001,7 +2066,7 @@ local function createUserEntry(player, planType)
     local Badge = Instance.new("Frame")
     Badge.Size = UDim2.new(0, 50, 0, 20)
     Badge.Position = UDim2.new(1, -60, 0.5, -10)
-    Badge.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    Badge.BackgroundColor3 = Color3.fromRGB(24, 24, 30)
     Badge.BorderSizePixel = 0
     Badge.Parent = Entry
 
@@ -2011,7 +2076,7 @@ local function createUserEntry(player, planType)
 
     local BadgeText = Instance.new("TextLabel")
     BadgeText.Size = UDim2.new(1, 0, 1, 0)
-    BadgeText.BackgroundTransparency = 0
+    BadgeText.BackgroundTransparency = 1
     BadgeText.Text = planType
     BadgeText.TextColor3 = (planType == "PREMIUM" or planType == "OWNER") and THEME.AccentRed or THEME.TextSecondary
     BadgeText.Font = Enum.Font.GothamBold
@@ -2087,22 +2152,3 @@ for _, frame in pairs(tabFrames) do
 end
 switchTab("COMBAT")
 updateMobileButton()
-
-pcall(function()
-    game:GetService("Lighting"):FindFirstChild("5SmooveWorldColorCorrection").Enabled = false
-end)
-pcall(function()
-    game:GetService("Lighting"):FindFirstChild("5SmooveWorldBloom").Enabled = false
-end)
-
-
--- Apply the requested interior treatment after the GUI has been built.
-task.defer(function()
-    for _, guiObject in ipairs(game:GetService("Players").LocalPlayer.PlayerGui:GetDescendants()) do
-        if guiObject:IsA("Frame") and guiObject.Name ~= "" then
-            pcall(function()
-                guiObject.BackgroundTransparency = 0
-            end)
-        end
-    end
-end)
